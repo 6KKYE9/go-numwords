@@ -22,11 +22,13 @@ func under1000(n int) string {
 	n %= 100
 	if n >= 20 {
 		t := n / 10
-		parts = append(parts, tens[t])
-		n %= 10
-		if n > 0 {
-			parts = append(parts, ones[n])
+		// 二十以上的整十直接写 twenty/thirty，带个位时按英文习惯用连字符：twenty-three
+		if n%10 == 0 {
+			parts = append(parts, tens[t])
+		} else {
+			parts = append(parts, tens[t]+"-"+ones[n%10])
 		}
+		n = 0
 	} else if n >= 10 {
 		parts = append(parts, teens[n-10])
 	} else if n > 0 {
